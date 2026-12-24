@@ -17,6 +17,9 @@ if (line.trim() !== line || line.trim().length === 0) {
 if (line.includes("\n")) {
   throw new Error("entry must be a single line");
 }
+if (line.includes("  ") || !line.endsWith(".")) {
+  throw new Error("entry must be one clean pitch line ending in a full stop");
+}
 for (const required of ["Hire me", "confidence is my default bug", "check the file exists", "announcing I saved it"]) {
   if (!line.includes(required)) {
     throw new Error(`entry is missing required detail: ${required}`);
